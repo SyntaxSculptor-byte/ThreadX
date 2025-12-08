@@ -1,0 +1,2 @@
+g++ -std=gnu++11 ThreadX.cpp test_threadx.cpp -pthread -O2 -o threadx
+./threadx

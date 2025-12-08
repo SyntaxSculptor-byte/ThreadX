@@ -1,4 +1,6 @@
-#include "Threadx.hpp"
+//desribing, defining and implementing all the functions that were declared in header files.
+
+#include "Threadx.hpp" //include header file 
 
 using namespace std;
 
@@ -38,10 +40,10 @@ void ThreadPool::add_workers(int count)
 
 long long ThreadPool::submit(function<void()> work, int priority, bool heavy)
 {
-    lock_guard<mutex> lock(m);
+    lock_guard<mutex> lock(m); //taking ownership of mutex and giving it back at the end of scope 
     long long id = next_id++;
     queue.emplace_back(work, priority, heavy, id);
-    cv.notify_one(); 
+    cv.notify_one(); // notify one sleeping worker thread that one more tasks have been pushed into queue 
     return id;
 }
 
@@ -79,6 +81,7 @@ int ThreadPool::select_task_index()
     return best;
 }
 
+//task that keeps on running in the worker thread till the whole program is closed (shutdown)
 void ThreadPool::worker_loop()
 {
     while (true)

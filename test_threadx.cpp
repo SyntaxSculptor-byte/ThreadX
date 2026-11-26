@@ -31,13 +31,13 @@ int main()
     for (int i = 1; i <= 10; i++)
     {
         PrintJob *job = new PrintJob(i);
-
         function<void()> f = bind(&PrintJob::operator(), job); //job()
-
+        //void f();              // Declares a function named f.
+        //function<void()> f;    // Declares a variable named f that can hold a callable.
         bool heavy = (i % 3 == 0);
         int priority = (i % 5);
-
-        pool.submit(f, priority, heavy);
+        //pool.submit(PrintJob(i), priority, heavy);   //this could also be used, and remove that bind thing 
+        pool.submit(f, priority, heavy); 
     }
 
     this_thread::sleep_for(chrono::seconds(4));
